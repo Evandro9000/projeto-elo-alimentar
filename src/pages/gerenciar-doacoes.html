@@ -14,8 +14,6 @@
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/criarDoacao.css">
     <link rel="stylesheet" href="../styles/gerenciar-doacoes.css">
-    <script src="../utils/token-confirmacao-login.js"></script>
-    <script src="../utils/gerenciardoacao.js"></script>
 </head>
 <body>
 
@@ -120,49 +118,19 @@
                             </tr>
                         </thead>
 
-                        <tbody id="tabela-doacoes">
-                            <tr data-status="disponivel">
-                                <th scope="row">Arroz</th>
-                                <td>20kg</td>
-                                <td>Mercearia salgada</td>
-                                <td>20/09</td>
-                                <td>ONG...</td>
-                                <td>
-                                    <span class="status status--disponivel">Disponível</span>
-                                </td>
-                            </tr>
-
-                            <tr data-status="em-coleta">
-                                <th scope="row">Pães</th>
-                                <td>10un</td>
-                                <td>Padaria</td>
-                                <td>18/09</td>
-                                <td>ONG...</td>
-                                <td>
-                                    <span class="status status--em-coleta">Em coleta</span>
-                                </td>
-                            </tr>
-
-                            <tr data-status="pendente">
-                                <th scope="row">Leite</th>
-                                <td>15L</td>
-                                <td>Laticínios</td>
-                                <td>17/09</td>
-                                <td>ONG...</td>
-                                <td>
-                                    <span class="status status--pendente">Pendente</span>
-                                </td>
-                            </tr>
+        
 
                             <tr class="preenchimento" aria-hidden="true">
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                        </tbody>
+                    <tbody id="tabela-doacoes">
+                         <tr class="preenchimento" aria-hidden="true">
+                           <td></td>
+                         <td></td>
+                           <td></td>
+                           <td></td>
+                            <td></td>
+                             <td></td>
+                        </tr>
+                    </tbody>
                     </table>
                 </div>
 
@@ -173,10 +141,8 @@
             </section>
         </main>
     </div>
-
-    <script src="../utils/armazenamento.js"></script>
-    <script src="../utils/doacão.js"></script>
-    <script src="../utils/gerenciar-doacao.js"></script>
-
+<script src="../utils/token-confirmacao-login.js"></script>
+<script src="../utils/elo.js"></script>
+<script src="../utils/gerenciardoacao.js"></script>
 </body>
 </html>

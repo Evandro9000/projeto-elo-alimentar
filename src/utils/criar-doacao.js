@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Menu lateral (sidebar) ---------- */
   const sidebar = document.querySelector(".sidebar");
