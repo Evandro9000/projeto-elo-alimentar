@@ -24,6 +24,26 @@ function formatarCategoriaDashboard(slug = "") {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+   /* ---------- Menu lateral (sidebar) ---------- */
+  const sidebar = document.querySelector(".sidebar");
+  const toggle = sidebar ? sidebar.querySelector(".sidebar__toggle") : null;
+  const desktop = window.matchMedia("(min-width: 960px)");
+
+  function definirMenu(aberto) {
+    if (!sidebar || !toggle) return;
+    sidebar.classList.toggle("is-open", aberto);
+    toggle.setAttribute("aria-expanded", String(aberto));
+    toggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  }
+
+  if (sidebar && toggle) {
+    definirMenu(desktop.matches);
+    desktop.addEventListener("change", (e) => definirMenu(e.matches));
+    toggle.addEventListener("click", () => {
+      definirMenu(!sidebar.classList.contains("is-open"));
+    });
+  }
+  
   // 1. Recupera e verifica o token
   const token = localStorage.getItem("token");
 
@@ -144,6 +164,15 @@ document.addEventListener("DOMContentLoaded", () => {
         listaEl.insertAdjacentHTML("beforeend", html);
       }
     }
+  }
+
+  const btnLogout = document.querySelector(".sair");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", (event) => {
+      event.preventDefault();
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    });
   }
 
   Elo.aoMudar(desenhar);

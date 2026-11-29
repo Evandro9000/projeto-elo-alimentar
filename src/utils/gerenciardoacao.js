@@ -1,4 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+   /* ---------- Menu lateral (sidebar) ---------- */
+  const sidebar = document.querySelector(".sidebar");
+  const toggle = sidebar ? sidebar.querySelector(".sidebar__toggle") : null;
+  const desktop = window.matchMedia("(min-width: 960px)");
+
+  function definirMenu(aberto) {
+    if (!sidebar || !toggle) return;
+    sidebar.classList.toggle("is-open", aberto);
+    toggle.setAttribute("aria-expanded", String(aberto));
+    toggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  }
+
+  if (sidebar && toggle) {
+    definirMenu(desktop.matches);
+    desktop.addEventListener("change", (e) => definirMenu(e.matches));
+    toggle.addEventListener("click", () => {
+      definirMenu(!sidebar.classList.contains("is-open"));
+    });
+  }
+  
   const tbody = document.getElementById("tabela-doacoes");
   if (!tbody) return;
 
@@ -171,6 +191,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (busca) busca.addEventListener("input", desenhar);
   if (filtro) filtro.addEventListener("change", desenhar);
+
+  const btnLogout = document.querySelector(".sair");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", (event) => {
+      event.preventDefault();
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    });
+  }
 
   Elo.aoMudar(carregar);
   carregar();

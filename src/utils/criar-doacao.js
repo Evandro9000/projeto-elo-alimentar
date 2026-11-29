@@ -603,4 +603,13 @@ function validarEntrega() {
   });
 }
 
+  const btnLogout = document.querySelector(".sair");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", (event) => {
+      event.preventDefault();
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    });
+  }
+
 });
